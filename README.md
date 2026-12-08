@@ -23,12 +23,14 @@ The **Connections** section shows the latest snapshot’s blocked profiles, pend
 
 Account lists offer 25, 50, or 100 items per page and remember your selection in the browser. Profile photos load from Instagram’s CDN when the imported data contains a photo URL. Initials appear when the photo is missing or unavailable.
 
-Settings manages accounts, appearance, and backups. Export a JSON backup before clearing browser storage, moving to a different origin, or switching browser profiles. Restoration replaces the current workspace after validation and confirmation. Backups and CSV downloads contain personal data in plaintext. Opening a profile navigates a separate tab to Instagram.
+Settings manages accounts, appearance, and backups. If an existing workspace opens empty, return to the original site address (or the original `index.html` path) in the browser profile you used to import it. Each browser profile and site address has its own storage. If you have a JSON backup, restore it from Settings. Export a JSON backup before clearing browser storage, moving to a different origin, or switching browser profiles. Restoration replaces the current workspace after validation and confirmation. Backups and CSV downloads contain personal data in plaintext. Opening a profile navigates a separate tab to Instagram.
 
 ## Test
 
 To run the developer test suite, serve the project with `python3 -m http.server 8000 --bind 127.0.0.1` from its directory. Then open **http://localhost:8000/tests/test-runner.html**. The browser suite uses synthetic Instagram exports and a separate test database. For manual testing, import the files in tests/fixtures/first and then tests/fixtures/second using separate effective dates to reproduce the Alice, Bob, Charlie and Emily example. The three JSON files directly under tests/fixtures provide a separate multipart example.
 
 ## Deploy
+
+After editing scripts in `index.html`, run `python3 tests/check-standalone.py --update` and commit the updated HTML. The GitHub Actions check verifies that the embedded scripts match their Content Security Policy hashes.
 
 The standalone app is hosted on GitHub Pages at the link above. Publish `index.html` and `favicon.svg` at the site root. Hash navigation works under the repository path. Keep real exports and backups outside the published directory.
