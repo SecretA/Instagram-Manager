@@ -23,6 +23,8 @@ The **Connections** section shows the latest snapshot’s blocked profiles, pend
 
 Account lists offer 25, 50, or 100 items per page and remember your selection in the browser. Profile photos load from Instagram’s CDN when the imported data contains a photo URL. Initials appear when the photo is missing or unavailable.
 
+Select individual accounts or use **Select this page**, choose a **Bulk edit** action, and click **Apply**. You can build a selection across pages. Changing the search or filters clears the selection. Pending Follow Requests also offers **Mark request reviewed**.
+
 Settings manages accounts, appearance, and backups. If an existing workspace opens empty, return to the original site address (or the original `index.html` path) in the browser profile you used to import it. Each browser profile and site address has its own storage. If you have a JSON backup, restore it from Settings. Export a JSON backup before clearing browser storage, moving to a different origin, or switching browser profiles. Restoration replaces the current workspace after validation and confirmation. Backups and CSV downloads contain personal data in plaintext. Opening a profile navigates a separate tab to Instagram.
 
 ## Test
