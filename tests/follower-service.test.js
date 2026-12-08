@@ -109,6 +109,31 @@ test('Invalid, incomplete, or repeated files leave existing snapshots untouched'
     equal(JSON.stringify(owner),before);
   }
 });
+test('Imports labeled connection records, singleton profiles, and photo URLs through backups', async () => {
+  const imageUrl = 'https://scontent.cdninstagram.com/avatar.jpg';
+  const record = {timestamp:1700000000,media:[],label_values:[
+    {label:'Username',value:'Alice'},{label:'Name',value:'Alice Example'}
+  ],profile_picture_url:imageUrl};
+  const input = [
+    file('followers_1.json',[]),file('following.json',[]),
+    file('blocked_profiles.json',[record]),file('restricted_profiles.json',record),
+    file("profiles_you've_favorited.json",[]),
+    file('recent_follow_requests.json',{relationships_permanent_follow_requests:[
+      {string_list_data:[{value:'bob',profile_picture_url:'https://example.com/avatar.jpg'}]}
+    ]})
+  ];
+  const parsed = await ImportService.parse(input);
+  const alice = {...relationship('alice'),timestamp:record.timestamp,imageUrl};
+  equal(parsed.connections,{
+    blocked_profiles:[alice],restricted_profiles:[alice],"profiles_you've_favorited":[],
+    recent_follow_requests:[relationship('bob')]
+  });
+  await rejects(() => ImportService.parse([...input,file('blocked_profiles.html','')]));
+  const owner = newAccount();
+  SnapshotRepository.add(owner,'2024-01-01',parsed);
+  const restored = ExportService.restore({version:1,data:{accounts:[owner]},preferences:{}});
+  equal(restored.data.accounts[0].snapshots[0].connections,parsed.connections);
+});
 test('An empty complete export is a valid baseline', async () => {
   const parsed = await ImportService.parse([file('followers_1.json',[]),file('following.json',{relationships_following:[]})]);
   equal(parsed,{followers:[],following:[]});

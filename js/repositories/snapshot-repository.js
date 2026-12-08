@@ -7,6 +7,7 @@ export const SnapshotRepository = {
     const snapshot = {
       id:crypto.randomUUID(), account:account.username,date,imported:new Date().toISOString(),
       followers:parsed.followers, following:parsed.following,
+      ...(parsed.connections ? {connections:parsed.connections} : {}),
       followerCount:parsed.followers.length,followingCount:parsed.following.length
     };
     account.snapshots.push(snapshot);

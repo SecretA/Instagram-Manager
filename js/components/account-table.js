@@ -1,9 +1,10 @@
+import {profileImageUrl} from '../utils/instagram-utils.js';
 import {Instagram} from '../core/constants.js';
 import {main,account,esc,persist,toast} from '../core/state.js';
 import {navigate} from '../router.js';
 import {ExportService} from '../services/export-service.js';
 import {FollowerService} from '../services/follower-service.js';
-export function listView(label, suppliedRows) {
+export function listView(label, suppliedRows, missingFile = '') {
   const owner = account;
   const marks = owner?.marks || {};
   const mark = username => Object.hasOwn(marks, username) ? marks[username] : {};
@@ -15,7 +16,10 @@ export function listView(label, suppliedRows) {
     : owner ? FollowerService.rows(owner, label) : []);
   const current = (owner?.snapshots || []).slice().sort((a,b) => a.date.localeCompare(b.date)).pop();
   const following = new Set(current?.following.map(row => row.username));
-  const pageSize = 25;
+  const pageSizes = ['25','50','100'];
+  const savedSize = localStorage.getItem('ifm.pageSize');
+  const selectedSize = pageSizes.includes(savedSize) ? savedSize : pageSizes[0];
+  const dateLabel = suppliedRows ? 'Date' : 'Follow date';
   let page = 1, filtered = [];
   const options = items => items.map(item => '<option>'+esc(item)+'</option>').join('');
   const chooser = (key,title,items) => '<label>'+title+'<select data-filter="'+key+'">'+options(items)+'</select></label>';
@@ -23,12 +27,14 @@ export function listView(label, suppliedRows) {
     (label==='Not Following Back' ? '<p>Accounts you follow that are absent from your latest follower list. Open a profile to manage following on Instagram.</p>' : '')+
     (historical ? '<p>Accounts first detected as missing between two snapshots. Deactivation, deletion, username changes, and incomplete exports can also explain a missing follower.</p>' : '')+
     '<div class="account-panel"><div class="account-controls"><label class="account-search">Search accounts<input type="search" data-filter="query" placeholder="Search username"></label>'+
-    chooser('sort','Sort by',['Username A–Z','Username Z–A','Follow date · newest','Follow date · oldest',...(historical || changeList?['Detection date · newest','Detection date · oldest']:[])])+
+    chooser('sort','Sort by',['Username A–Z','Username Z–A',dateLabel+' · newest',dateLabel+' · oldest',...(historical || changeList?['Detection date · newest','Detection date · oldest']:[])])+
     chooser('status','Status',['All accounts','Reviewed','Unreviewed','Favorites','Ignored accounts'])+
     (historical ? chooser('relation','Relationship',['All relationships','Still following them','No longer following them','Followed me again'])+
     chooser('period','Detected',['Any time','Today','Last 7 days','Last 30 days','Custom range'])+
     '<label hidden>From<input type="date" data-filter="from"></label><label hidden>Through<input type="date" data-filter="to"></label>':'')+
-    '</div><div class="account-summary"><strong aria-live="polite"></strong><button type="button" data-export>Export CSV</button></div><div data-results></div><div class="account-pagination"></div></div></section>';
+    '<label>Items per page<select data-filter="pageSize">'+pageSizes.map(size =>
+      '<option'+(size===selectedSize?' selected':'')+'>'+size+'</option>').join('')+
+    '</select></label></div><div class="account-summary"><strong aria-live="polite"></strong><button type="button" data-export>Export CSV</button></div><div data-results></div><div class="account-pagination"></div></div></section>';
   const panel = main.querySelector('.account-panel');
   const field = key => panel.querySelector('[data-filter="'+key+'"]');
   const value = key => field(key)?.value || '';
@@ -71,25 +77,33 @@ export function listView(label, suppliedRows) {
     drawPage();
   }
   function drawPage() {
+    const pageSize = Number(value('pageSize'));
     page = Math.max(1,Math.min(page,Math.ceil(filtered.length/pageSize)));
     panel.querySelector('strong').textContent = filtered.length.toLocaleString()+' '+(historical?'detections':'accounts');
     const first = (page-1)*pageSize;
     panel.querySelector('[data-results]').innerHTML = filtered.slice(first,first+pageSize).map((row,i) => {
       const u = esc(row.username), flags = mark(row.username);
+      const image = profileImageUrl(row.imageUrl);
+      const avatar = '<span class="account-avatar" aria-hidden="true">'+u.slice(0,1).toUpperCase()+
+        (image ? '<img alt="" loading="lazy" referrerpolicy="no-referrer" src="'+esc(image)+'">' : '')+'</span>';
       const action = (key,title,pressed) => '<button type="button" data-act="'+key+'"'+(typeof pressed==='boolean'?' aria-pressed="'+pressed+'"':'')+'>'+title+'</button>';
-      return '<article class="account-row" data-index="'+(first+i)+'"><div class="account-identity"><span class="account-avatar" aria-hidden="true">'+u.slice(0,1).toUpperCase()+'</span><div><a href="'+url(row.username)+'" target="_blank" rel="noopener noreferrer">@'+u+'</a><small>Follow date · '+dateText(row.timestamp)+'</small></div></div>'+
+      return '<article class="account-row" data-index="'+(first+i)+'"><div class="account-identity">'+avatar+'<div><a href="'+url(row.username)+'" target="_blank" rel="noopener noreferrer">@'+u+'</a><small>'+dateLabel+' · '+dateText(row.timestamp)+'</small></div></div>'+
       (changeList?'<small>Detected · '+dateText(current?.date)+'</small>':'')+
       (historical?'<div class="account-detection"><span>Last seen · '+dateText(row.lastSeen)+'</span><span>Detected missing · '+dateText(row.lostDate)+'</span><span>'+(following.has(row.username)?'Still following':'No longer following')+' · '+(row.returned?'Followed again':'No return detected')+'</span></div>':'')+
       '<div class="account-actions"><a class="profile-action" href="'+url(row.username)+'" target="_blank" rel="noopener noreferrer">Open profile ↗</a><details><summary aria-label="Actions for '+u+'">Actions</summary><div>'+
       action('reviewed',flags.reviewed?'Mark unreviewed':'Mark reviewed',!!flags.reviewed)+action('favorite',flags.favorite?'Remove favorite':'Add to favorites',!!flags.favorite)+action('ignored',flags.ignored?'Unignore account':'Ignore account',!!flags.ignored)+action('copy','Copy username')+action('link','Copy profile URL')+'</div></details></div>'+
       '<small class="account-flags">'+[flags.reviewed?'Reviewed':'Unreviewed',flags.favorite?'Favorite':'',flags.ignored?'Ignored':''].filter(Boolean).join(' · ')+'</small></article>';
-    }).join('') || '<div class="list-empty"><h3>'+(!current && !markedView?'No snapshot yet':'No matching accounts')+'</h3><p>'+(!current && !markedView?'Import followers and following to populate this list.':historical && (owner?.snapshots.length || 0)<2?'A second snapshot makes change detection possible.':'Accounts matching your selection will appear here.')+'</p>'+(!current && !markedView?'<button data-import>Import data</button>':'')+'</div>';
+    }).join('') || '<div class="list-empty"><h3>'+(!current && !markedView?'No snapshot yet':missingFile?'File missing from latest snapshot':'No matching accounts')+'</h3><p>'+(!current && !markedView?'Import followers and following to populate this list.':historical && (owner?.snapshots.length || 0)<2?'A second snapshot makes change detection possible.':esc(missingFile || 'Accounts matching your selection will appear here.'))+'</p>'+(!current && !markedView?'<button data-import>Import data</button>':'')+'</div>';
     const pages = Math.max(1,Math.ceil(filtered.length/pageSize));
     panel.querySelector('.account-pagination').innerHTML = '<button data-prev '+(page===1?'disabled':'')+'>Previous</button><span>Page '+page+' of '+pages+'</span><button data-next '+(page===pages?'disabled':'')+'>Next</button>';
   }
+  panel.addEventListener('load', event => {
+    if (event.target.matches('.account-avatar img')) event.target.classList.add('loaded');
+  }, true);
   let searchTimer;
   panel.oninput = event => {
     if (!event.target.matches('[data-filter]')) return;
+    if (event.target===field('pageSize')) localStorage.setItem('ifm.pageSize',event.target.value);
     page=1;
     clearTimeout(searchTimer);
     if(event.target===field('query')) searchTimer=setTimeout(()=>{if(panel.isConnected) update()},150);

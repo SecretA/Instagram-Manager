@@ -1,6 +1,7 @@
 import { Instagram } from '../core/constants.js';
 import { AccountRepository } from '../repositories/account-repository.js';
-import { isUsername } from '../utils/instagram-utils.js';
+import { connectionLists } from '../core/connection-lists.js';
+import { isUsername, profileImageUrl } from '../utils/instagram-utils.js';
 import { isRecord, isTimestamp } from '../utils/validation-utils.js';
 
 export const ExportService = (() => {
@@ -54,15 +55,27 @@ export const ExportService = (() => {
         usedIds.add(s.id);
         dates.add(s.date);
         const clean = {id:s.id,date:s.date,imported:new Date(s.imported).toISOString(),account:account.username};
-        for (const key of ['followers','following']) {
-          check(Array.isArray(s[key]));
+        const cleanRows = rows => {
+          check(Array.isArray(rows));
           const unique = new Set();
-          clean[key] = s[key].map(row => {
+          return rows.map(row => {
             check(isRecord(row) && isUsername(row.username) && !unique.has(row.username) &&
               (row.timestamp == null || isTimestamp(row.timestamp)));
             unique.add(row.username);
-            return {username:row.username,timestamp:row.timestamp ?? null,url:Instagram.url(row.username)};
+            const imageUrl = profileImageUrl(row.imageUrl);
+            check(row.imageUrl === undefined || imageUrl);
+            return {username:row.username,timestamp:row.timestamp ?? null,url:Instagram.url(row.username),...(imageUrl ? {imageUrl} : {})};
           });
+        };
+        clean.followers = cleanRows(s.followers);
+        clean.following = cleanRows(s.following);
+        if (s.connections !== undefined) {
+          check(isRecord(s.connections));
+          clean.connections = {};
+          for (const [kind, rows] of Object.entries(s.connections)) {
+            check(Object.hasOwn(connectionLists,kind));
+            clean.connections[kind] = cleanRows(rows);
+          }
         }
         clean.followerCount = clean.followers.length;
         clean.followingCount = clean.following.length;

@@ -19,3 +19,15 @@ export function usernameFromUrl(href) {
     return url.pathname.match(/^\/(?:_u\/)?([\w.]+)\/?$/)?.[1] || '';
   } catch { return ''; }
 }
+
+export function profileImageUrl(value) {
+  if (typeof value !== 'string') return '';
+  try {
+    const url = new URL(value);
+    if (url.protocol === 'https:' && !url.username && !url.password && !url.port &&
+        /(^|\.)(cdninstagram\.com|fbcdn\.net)$/.test(url.hostname)) return url.href;
+  } catch {
+    return '';
+  }
+  return '';
+}
