@@ -27,7 +27,7 @@ Select individual accounts or use **Select this page**, choose a **Bulk edit** a
 
 Settings manages accounts, appearance, and backups. If an existing workspace opens empty, return to the original site address (or the original `index.html` path) in the browser profile you used to import it. Each browser profile and site address has its own storage. If you have a JSON backup, restore it from Settings. Export a JSON backup before clearing browser storage, moving to a different origin, or switching browser profiles. Restoration replaces the current workspace after validation and confirmation. Backups and CSV downloads contain personal data in plaintext. Opening a profile navigates a separate tab to Instagram.
 
-For the optional macOS Chrome workflow to cancel pending follow requests, see [the automation guide](automation/pending-follow-requests/README.md).
+Optional macOS Chrome automations can [cancel pending follow requests](automation/pending-follow-requests/README.md) or [unfollow accounts that do not follow back](automation/unfollow-not-following-back/README.md).
 
 ## Test
 
