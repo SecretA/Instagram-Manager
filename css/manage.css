@@ -1,0 +1,15 @@
+.manage-intro,.manage-panel p,.manage-panel li{color:var(--muted,#62666d)}
+.manage-panel{background:var(--panel,var(--surface,Canvas));border:1px solid var(--line,#dadcde);border-radius:16px;padding:clamp(16px,3vw,28px);margin:18px 0}
+.manage-panel h2{margin:0 0 18px;font-size:1.15rem}
+.manage-panel label{display:grid;gap:.5rem;font-size:.87rem;font-weight:600}
+.manage-fields,.manage-actions{display:flex;align-items:end;gap:16px;flex-wrap:wrap;margin:14px 0}
+.manage-panel input:not([type=checkbox]),.manage-panel select{max-width:100%;font:inherit;border:1px solid var(--line,#aaa);color:inherit;background:transparent;border-radius:8px;padding:9px}
+.manage-panel button{cursor:pointer;padding:9px 15px;border-radius:8px;border:1px solid var(--line,#aaa);background:transparent;color:inherit;font:inherit}
+.manage-panel button.primary{background:#a43448;color:white;border-color:transparent}
+.manage-panel li+li{margin-top:8px}
+.manage-panel label.upload-area{margin:20px 0;border:2px dashed var(--line,#aaa);border-radius:12px;justify-items:center;text-align:center;padding:30px 12px}
+.manage-panel .upload-area span{font-weight:400}
+.manage-panel .manage-check{display:flex;align-items:flex-start;gap:8px}
+.manage-error:not(:empty){color:#bf4545}
+.manage-scroll{overflow:auto}.manage-scroll table{width:100%;text-align:left;border-collapse:collapse}.manage-scroll td,.manage-scroll th{padding:10px 6px;border-bottom:1px solid var(--line,#ddd)}
+.manage-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:15px;margin-top:18px}.manage-charts .manage-panel{margin:0}.manage-charts svg{width:100%;height:auto}

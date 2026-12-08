@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acceptance tests · Instagram Follower Manager</title>
+<style>
+:root{color-scheme:light dark;font:1rem/1.55 system-ui,sans-serif}body{max-width:58rem;margin:3rem auto;padding:0 1rem}button{font:inherit;padding:.45rem 1rem;cursor:pointer}li{padding:.35rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}small{opacity:.8}
+</style>
+</head>
+<body>
+<h1>Acceptance tests</h1>
+<p>The suite uses synthetic accounts and a temporary IndexedDB database. The large import test processes 100,000 followers. Keep this tab open until cleanup finishes.</p>
+<button id="run" type="button" disabled>Run again</button>
+<p id="summary" role="status">Loading tests…</p>
+<ol id="results"></ol>
+<script type="module" src="./follower-service.test.js"></script>
+</body>
+</html>

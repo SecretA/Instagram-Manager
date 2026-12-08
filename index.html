@@ -1,0 +1,833 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'sha256-bAWikxb3MZFqXHdN/74aboIl88lwmxuAND5jhGWnlKA='; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Instagram Follower Manager · Orbit</title><style>
+:root{color-scheme:light;--bg:#f8f8fc;--surface:#fff;--ink:#222037;--muted:#676578;--line:#e6e4ee;--accent:#7143ce;--soft:#f1ebfc;font:15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}:root[data-theme=dark]{color-scheme:dark;--bg:#181621;--surface:#23212e;--ink:#f3eef9;--muted:#c0bacd;--line:#3c3749;--accent:#bd9cff;--soft:#382b4d}*{box-sizing:border-box}body{margin:0}aside{position:fixed;inset:0 auto 0 0;width:244px;overflow:auto;background:var(--surface);border-right:1px solid var(--line);padding:23px 16px}.workspace{margin-left:244px}header{height:65px;border-bottom:1px solid var(--line);background:var(--surface);display:flex;align-items:center;gap:12px;padding:0 3vw;font-size:13px;color:var(--muted)}header b{margin:0 10px;color:#aaa}header strong{color:var(--ink)}.local{margin-left:auto;display:flex;gap:8px;align-items:center}.local i,.eyebrow i{width:7px;height:7px;border-radius:50%;background:#3bac89}main{max-width:1600px;margin:auto;padding:32px 3vw 60px}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,3vw,45px);line-height:1.15;letter-spacing:-.055em}h2{font-size:19px;letter-spacing:-.04em}p,small{color:var(--muted)}p{margin:5px 0 12px}button,input,select{font:inherit}button,input,select,textarea{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--surface);color:var(--ink)}button,a,select{cursor:pointer}button:hover,a:hover{border-color:var(--accent);color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}button:disabled{opacity:.5}a{color:var(--accent)}svg{width:19px;height:19px}#menu{display:none}.brand{display:flex;align-items:center;gap:10px;font-size:29px;font-weight:750;letter-spacing:-1.5px;margin:0 8px 22px}.logo{display:grid;place-items:center;background:linear-gradient(135deg,#fbb681,#df55a3 45%,#7952db);border-radius:12px;color:white;font-size:32px;width:40px;height:40px;line-height:1}.account{display:flex;align-items:center;border:1px solid var(--line);padding:8px;border-radius:10px;gap:4px}.account select{width:100%;border:0;font-size:13px}.avatar,.tone{background:var(--soft);color:var(--accent);border-radius:9px;display:inline-grid;place-items:center;width:34px;height:34px;font-weight:bold}.account .avatar{flex-shrink:0}aside small,.eyebrow{font-weight:700;text-transform:uppercase;font-size:10px;letter-spacing:1.6px}aside small{display:block;margin:20px 12px 6px}aside a{display:flex;gap:12px;align-items:center;font-size:13px;text-decoration:none;color:var(--muted);border-radius:8px;padding:8px 12px;font-weight:550}aside a.active{background:var(--soft);color:var(--accent)}aside svg{flex-shrink:0;width:17px;height:17px}.eyebrow{display:flex;gap:7px;align-items:center;color:var(--accent);margin-bottom:9px}.eyebrow i{background:var(--accent)}.heading,.panel-head,.stat-top,.key,.summary button{display:flex;align-items:center;justify-content:space-between}.primary{background:#7847d4;border:0;color:white;font-weight:650;display:inline-flex;align-items:center;gap:8px;padding:11px 18px}.primary:hover{background:#6637bb;color:white}
+</style><style>
+.stats,.panels,.summary{display:grid;gap:16px;margin:22px 0}.stats{grid-template-columns:repeat(4,1fr)}.stat,.panel,.summary{background:var(--surface);border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 10px #27134c04}.stat{text-align:left;padding:18px 20px;color:var(--muted);font-size:13px;font-weight:550}.stat strong{display:block;font-size:33px;color:var(--ink);margin:12px 0 0;line-height:1.2}.stat-top>span{color:var(--muted)}.t1{background:#eaf1ff;color:#5278d5}.t2{background:#e1f6ef;color:#239778}.t3{background:#ffedf0;color:#cc5977}.panels{grid-template-columns:1.65fr 1fr}.panel{padding:22px}.panel p{font-size:13px}.panel-head>svg{color:var(--accent)}.plot{height:180px;position:relative;display:grid;place-items:center}.gridlines{position:absolute;inset:8px 0;background:repeating-linear-gradient(to bottom,transparent 0 38px,var(--line) 39px 40px)}.plot-empty{position:relative;display:grid;place-items:center;gap:5px;background:var(--surface);padding:10px 15px;text-align:center}.plot-empty span,.legend,.key{font-size:12px;color:var(--muted)}.plot>svg{width:100%;height:100%;position:relative}.legend,.key{display:flex;align-items:center;gap:7px}.legend{justify-content:center}.legend i,.key i{width:9px;height:9px;background:#8760dc;border-radius:3px}.legend i:nth-child(2),.key:last-child i{background:#e58db6}.ring{width:136px;height:136px;border-radius:50%;background:conic-gradient(#8660d7 var(--portion),var(--line) 0);margin:16px auto;display:grid;place-items:center}.ring div{border-radius:50%;background:var(--surface);width:105px;height:105px;display:grid;place-content:center;text-align:center}.ring strong{font-size:26px}.ring small{font-size:11px}.key{justify-content:start;padding:5px 0}.key b,.summary b{margin-left:auto}.summary{grid-template-columns:repeat(2,1fr);padding:8px 14px;gap:0}.summary button{border:0;border-radius:0;border-bottom:1px solid var(--line);font-size:13px;text-align:left;gap:8px}.section-title{margin-top:26px}#toast{position:fixed;bottom:20px;right:20px;max-width:90vw;background:#30223e;color:white;border-radius:10px;padding:12px 18px;opacity:0;pointer-events:none;transition:opacity .2s}#toast.show{opacity:1}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line)}label{font-size:14px}dialog{max-width:90vw;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px}
+</style><style>
+@media(max-width:1050px){aside{width:210px}.workspace{margin-left:210px}.stats{gap:9px}.stat{padding:14px}.panels{grid-template-columns:1.4fr 1fr}}@media(max-width:800px){#menu{display:block}aside{transform:translateX(-101%);z-index:5;top:65px;transition:transform .2s}.nav-open aside{transform:none;box-shadow:8px 12px 20px #0002}.workspace{margin:0}main{padding:24px 18px}.stats{grid-template-columns:repeat(2,1fr)}.heading{gap:12px}.heading p{font-size:13px}}@media(max-width:600px){.panels,.summary{grid-template-columns:1fr}.primary{white-space:nowrap}.heading{align-items:flex-start;flex-wrap:wrap}.panel{padding:18px}.local{font-size:11px}}
+</style><style>
+.accounts-view{max-width:1440px;margin-inline:auto}.accounts-view>p,.account-row small,.account-detection,.account-pagination span,.list-empty p{color:var(--muted,#66677a)}.account-panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-top:1.5rem}.account-controls,.account-summary,.account-pagination{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:20px}.account-controls{align-items:flex-end}.account-controls label{display:grid;gap:6px;font-size:.82rem;font-weight:600}.account-controls label[hidden]{display:none}.account-search{flex:1;min-width:min(100%,200px)}.account-controls input,.account-controls select,.account-panel button,.profile-action,.account-actions summary{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px}.account-panel button,.account-actions summary{cursor:pointer}.account-panel button:disabled{opacity:.45;cursor:default}.account-summary,.account-row,.account-pagination{border-top:1px solid var(--line)}.account-summary{justify-content:space-between}.account-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 20px}.account-identity,.account-actions{display:flex;align-items:center;gap:10px}.account-identity{flex:1}.account-identity a{font-weight:650;color:inherit;text-decoration:none;overflow-wrap:anywhere}.account-identity small,.account-detection span{display:block}.account-avatar{display:grid;place-items:center;border-radius:50%;background:#f0e9fc;color:#644d99;width:40px;height:40px;flex-shrink:0}.account-detection,.account-flags{font-size:.8rem}.account-flags{min-width:70px}.account-actions{font-size:.85rem}.profile-action{text-decoration:none}.account-actions details{position:relative}.account-actions details>div{position:absolute;z-index:3;right:0;top:100%;display:grid;min-width:165px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px #27213624}.account-actions details button{border:0;text-align:left}.account-panel button:hover:enabled,.profile-action:hover,.account-actions summary:hover{background:var(--bg,#f3eff9)}.account-pagination{justify-content:flex-end}.list-empty{text-align:center;padding:32px 16px}.list-empty h3{margin:0}.account-controls input,.account-controls select{max-width:100%;min-width:0}@media(max-width:620px){.account-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.account-search{grid-column:1/-1}.account-controls,.account-row,.account-summary,.account-pagination{padding:14px}.account-actions{flex-wrap:wrap}.account-flags{min-width:0}}
+</style><style>
+.manage-intro,.manage-panel p,.manage-panel li{color:var(--muted,#62666d)}
+.manage-panel{background:var(--panel,var(--surface,Canvas));border:1px solid var(--line,#dadcde);border-radius:16px;padding:clamp(16px,3vw,28px);margin:18px 0}
+.manage-panel h2{margin:0 0 18px;font-size:1.15rem}
+.manage-panel label{display:grid;gap:.5rem;font-size:.87rem;font-weight:600}
+.manage-fields,.manage-actions{display:flex;align-items:end;gap:16px;flex-wrap:wrap;margin:14px 0}
+.manage-panel input:not([type=checkbox]),.manage-panel select{max-width:100%;font:inherit;border:1px solid var(--line,#aaa);color:inherit;background:transparent;border-radius:8px;padding:9px}
+.manage-panel button{cursor:pointer;padding:9px 15px;border-radius:8px;border:1px solid var(--line,#aaa);background:transparent;color:inherit;font:inherit}
+.manage-panel button.primary{background:#a43448;color:white;border-color:transparent}
+.manage-panel li+li{margin-top:8px}
+.manage-panel label.upload-area{margin:20px 0;border:2px dashed var(--line,#aaa);border-radius:12px;justify-items:center;text-align:center;padding:30px 12px}
+.manage-panel .upload-area span{font-weight:400}
+.manage-panel .manage-check{display:flex;align-items:flex-start;gap:8px}
+.manage-error:not(:empty){color:#bf4545}
+.manage-scroll{overflow:auto}.manage-scroll table{width:100%;text-align:left;border-collapse:collapse}.manage-scroll td,.manage-scroll th{padding:10px 6px;border-bottom:1px solid var(--line,#ddd)}
+.manage-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:15px;margin-top:18px}.manage-charts .manage-panel{margin:0}.manage-charts svg{width:100%;height:auto}
+</style></head><body><aside id="sidebar"></aside><div class="workspace"><header><button id="menu" aria-label="Toggle navigation">☰</button><span>Workspace <b>/</b> <strong id="crumb">Dashboard</strong></span><span class="local"><i></i> Local storage active</span></header><main id="main">Loading workspace…</main></div><div id="toast" role="status"></div>
+<script type="module">
+// js/utils/instagram-utils.js
+function isUsername(value) {
+  return typeof value === 'string' && /^[a-z0-9._]{1,30}$/.test(value);
+}
+
+function normalizeUsername(value) {
+  const name = String(value ?? '').trim().replace(/^@/, '').toLowerCase();
+  if (!isUsername(name)) throw Error('Enter a valid Instagram username.');
+  return name;
+}
+
+function profileUrl(username) {
+  return 'https://www.instagram.com/' + normalizeUsername(username) + '/';
+}
+
+function usernameFromUrl(href) {
+  try {
+    const url = new URL(href);
+    if (!['www.instagram.com','instagram.com'].includes(url.hostname)) return '';
+    return url.pathname.match(/^\/(?:_u\/)?([\w.]+)\/?$/)?.[1] || '';
+  } catch { return ''; }
+}
+
+// js/utils/date-utils.js
+/** Calendar dates are stored in ISO order, independently of browser timezone. */
+function isSnapshotDate(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d\d-\d\d$/.test(value)) return false;
+  const time = Date.parse(value);
+  return Number.isFinite(time) && new Date(time).toISOString().slice(0,10) === value;
+}
+
+// js/core/constants.js
+
+const DATABASE_NAME = 'instagram-follower-manager';
+const DATABASE_VERSION = 1;
+const Instagram = { username: normalizeUsername, url: profileUrl, date: isSnapshotDate };
+
+// js/core/database.js
+
+function storageError(error) {
+  if (error?.name === 'QuotaExceededError') {
+    return new Error('Device storage is full. Export a backup and free space before trying again.', {cause:error});
+  }
+  return error || new Error('The local database transaction could not finish.');
+}
+
+/** All account changes commit as one versioned record. A stale tab must reload. */
+function createStore(dbName = DATABASE_NAME) {
+  let connection, revision = 0;
+  function open() {
+    if (!connection) connection = new Promise((resolve,reject) => {
+      const request = indexedDB.open(dbName,DATABASE_VERSION);
+      request.onupgradeneeded = event => {
+        if (event.oldVersion < 1) request.result.createObjectStore('workspace');
+      };
+      request.onsuccess = () => {
+        const db = request.result;
+        db.onversionchange = () => { db.close(); connection = null; };
+        resolve(db);
+      };
+      request.onerror = () => { connection = null; reject(storageError(request.error)); };
+    });
+    return connection;
+  }
+  return {
+    async close() {
+      if (connection) (await connection).close();
+      connection = null;
+    },
+    async load() {
+      const db = await open();
+      return new Promise((resolve,reject) => {
+        const request = db.transaction('workspace').objectStore('workspace').get('data');
+        request.onsuccess = () => {
+          revision = request.result?.revision || 0;
+          resolve(request.result?.data || {accounts:[]});
+        };
+        request.onerror = () => reject(storageError(request.error));
+      });
+    },
+    async save(data) {
+      const snapshot = structuredClone(data);
+      const db = await open();
+      return new Promise((resolve,reject) => {
+        const tx = db.transaction('workspace','readwrite');
+        const store = tx.objectStore('workspace');
+        const request = store.get('data');
+        let next, conflict = false;
+        request.onsuccess = () => {
+          if ((request.result?.revision || 0) !== revision) {
+            conflict = true;
+            tx.abort();
+            return;
+          }
+          next = revision + 1;
+          store.put({revision:next,data:snapshot},'data');
+        };
+        tx.oncomplete = () => { revision = next; resolve(); };
+        tx.onabort = () => reject(conflict ? Error('Data changed in another tab. Reload before saving.') : storageError(tx.error));
+      });
+    }
+  };
+}
+
+const Store = createStore();
+
+// js/core/state.js
+let data={accounts:[]},account=null;
+const main=document.querySelector('main');
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let writePending=false;
+async function persist(candidate=data){
+  if(writePending) throw Error('A save is in progress. Try again when it finishes.');
+  writePending=true;
+  try { await Store.save(candidate) }
+  finally { writePending=false }
+}
+let toastTimer;
+function toast(text){const el=document.querySelector('#toast');el.textContent=text;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3500)}
+
+function setAccount(selected) {
+  account=selected || null;
+  if(account) localStorage.setItem('ifm.active',account.username);
+  else localStorage.removeItem('ifm.active');
+}
+async function loadWorkspace() {
+  data=await Store.load();
+  setAccount(data.accounts.find(a=>a.username===localStorage.getItem('ifm.active')) || data.accounts[0]);
+}
+
+// js/components/sidebar.js
+const paths={Dashboard:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',Analytics:'M3 20h18 M6 16v-5 M12 16V4 M18 16V8','Snapshot History':'M3 11a9 9 0 1 1 2 7 M3 5v6h6 M12 7v5l4 2','Import Data':'M12 16V3m-5 5 5-5 5 5 M4 15v5h16v-5',Settings:'M4 7h16 M4 17h16 M8 4v6 M16 14v6',users:'M15 20v-2a6 6 0 0 0-12 0v2 M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M17 4a4 4 0 0 1 0 7 M18 14q4 1 3 6',trend:'M3 17l6-6 4 3 8-10 M15 4h6v6',minus:'M16 10h6 M14 20v-2a6 6 0 0 0-12 0v2 M12 6a4 4 0 1 1-8 0 4 4 0 0 1 8 0',plus:'M15 9h8 M19 5v8 M14 20v-2a6 6 0 0 0-12 0v2 M12 6a4 4 0 1 1-8 0 4 4 0 0 1 8 0'};
+function icon(key){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+(paths[key]||paths.users)+'"/></svg>'}
+const groups={'Workspace':['Dashboard','Analytics','Snapshot History'],'Audience':['Not Following Back','Unfollowers','New Followers','Mutual Followers',"Followers I Don’t Follow Back",'All Followers','All Following'],'Manage':['Import Data','Settings']};
+function sidebar(label){document.querySelector('aside').innerHTML='<div class="brand"><span class="logo">◎</span> Orbit</div><div class="account"><span class="avatar">@</span><select aria-label="Active Instagram account" id="switcher">'+(!account?'<option disabled selected>Select account</option>':'')+data.accounts.map(a=>'<option '+(a===account?'selected':'')+' value="'+esc(a.username)+'">@'+esc(a.username)+'</option>').join('')+'<option value="">Add account…</option></select></div>'+Object.entries(groups).map(([g,items])=>'<small>'+g+'</small>'+items.map(s=>'<a class="'+(s===label?'active':'')+'" href="#'+encodeURIComponent(s)+'">'+icon(s==='Unfollowers'||s==='Not Following Back'?'minus':s==='New Followers'?'plus':s)+'<span>'+esc(s)+'</span></a>').join('')).join('');document.querySelector('#switcher').onchange=e=>{if(!e.target.value)return navigate('Settings');setAccount(data.accounts.find(a=>a.username===e.target.value));render()}}
+
+// js/services/follower-service.js
+const FollowerService = (() => {
+  const names = rows => new Set(rows.map(r => r.username));
+  function difference(left,right) {
+    const other = names(right);
+    return left.filter(r => !other.has(r.username));
+  }
+  function events(snapshots) {
+    const pending = new Map(), history = [];
+    for (let i = 1; i < snapshots.length; i++) {
+      const previous = snapshots[i-1], current = snapshots[i];
+      for (const {username} of current.followers) {
+        if (pending.has(username)) {
+          pending.get(username).returned = current.date;
+          pending.delete(username);
+        }
+      }
+      for (const row of difference(previous.followers,current.followers)) {
+        const event = {...row,lastSeen:previous.date,lostDate:current.date,returned:null};
+        history.push(event);
+        pending.set(row.username,event);
+      }
+    }
+    const following = names(snapshots.at(-1)?.following || []);
+    return history.reverse().map(r => ({...r,stillFollowing:following.has(r.username)}));
+  }
+  function rows(account,category) {
+    const snapshots = account?.snapshots || [];
+    const current = snapshots.at(-1), prev = snapshots.at(-2);
+    if (!current) return [];
+    const {followers,following} = current;
+    category = category.toLowerCase().replace(/[’']/g,'').replaceAll(' ','-');
+    switch(category) {
+      case 'all-followers': case 'followers': return followers;
+      case 'all-following': case 'following': return following;
+      case 'accounts-not-following-me-back': case 'not-following-back': return difference(following,followers);
+      case 'followers-i-dont-follow-back': case 'dont-follow-back': return difference(followers,following);
+      case 'mutual-followers': case 'mutual': {
+        const followed = names(following);
+        return followers.filter(r => followed.has(r.username));
+      }
+      case 'new-followers': return prev ? difference(followers,prev.followers) : [];
+      case 'lost-followers': return prev ? events(snapshots.slice(-2)) : [];
+      case 'new-following': return prev ? difference(following,prev.following) : [];
+      case 'accounts-i-stopped-following': case 'stopped-following': return prev ? difference(prev.following,following) : [];
+      case 'unfollowers': return events(snapshots);
+      default: return [];
+    }
+  }
+  return {difference,rows};
+})();
+
+// js/services/analytics-service.js
+
+const AnalyticsService = {
+  series(account) {
+    return (account?.snapshots || []).map((s,i,all) => {
+      const previous = all[i-1];
+      const followers = s.followers.length, following = s.following.length;
+      const nonMutual = FollowerService.difference(s.followers,s.following).length;
+      const gained = previous ? FollowerService.difference(s.followers,previous.followers).length : null;
+      const lost = previous ? previous.followers.length + gained - followers : null;
+      return {date:s.date,followers,following,mutual:followers-nonMutual,nonMutual,
+        gained,lost,net:previous ? gained-lost : null,ratio:following ? followers/following : null};
+    });
+  }
+};
+
+// js/components/charts.js
+function growthGraphic(series){if(series.length<2)return '<div class="plot-empty"><em class="tone">'+icon('trend')+'</em><strong>'+ (series.length?'Baseline recorded':'No growth data yet')+'</strong><span>'+ (series.length?'Import a second snapshot to see changes.':'Import your first snapshot to start tracking.')+'</span></div>';const max=Math.max(1,...series.flatMap(s=>[s.followers,s.following]));return '<svg viewBox="0 0 500 150" preserveAspectRatio="none" role="img" aria-label="Audience growth">'+['followers','following'].map((k,i)=>'<polyline fill="none" stroke="'+(i?'#ed91bf':'#8659ed')+'" stroke-width="3" points="'+series.map((s,j)=>j*500/(series.length-1)+','+(148-s[k]*145/max)).join(' ')+'"/>').join('')+'</svg>'}
+
+// js/components/dashboard.js
+function dashboardMarkup({stats,more,latest,n,u,fmt,series}) {
+ return '<div class="eyebrow"><i></i> Workspace overview</div><div class="heading"><div><h1>Audience overview</h1><p>Your follower activity and relationships at a glance.</p></div><button class="primary" data-go="Import Data">'+icon('Import Data')+' Import data</button></div><div class="stats">'+stats.map(([title,val,go,ic],i)=>'<button class="stat" data-go="'+go+'"><span class="stat-top"><em class="tone t'+i+'">'+icon(ic)+'</em><span>↗</span></span><strong>'+fmt(val)+'</strong>'+title+'</button>').join('')+'</div><div class="panels"><section class="panel"><div class="panel-head"><div><h2>Audience growth</h2><p>Follower and following counts over time</p></div>'+icon('trend')+'</div><div class="plot"><div class="gridlines"></div>'+growthGraphic(series)+'</div><div class="legend"><i></i> Followers <i></i> Following</div></section><section class="panel"><h2>Audience breakdown</h2><p>Relationships in your latest snapshot</p><div class="ring" style="--portion:'+(latest&&n?u/n*100:0)+'%"><div><strong>'+fmt(n)+'</strong><small>Followers</small></div></div><div class="key"><i></i> Mutual followers <b>'+fmt(u)+'</b></div><div class="key"><i></i> Non-mutual followers <b>'+fmt(latest?n-u:null)+'</b></div></section></div><h2 class="section-title">Activity summary</h2><div class="summary">'+more.map(([s,v,g])=>'<button data-go="'+g+'">'+s+'<b>'+fmt(v)+' ›</b></button>').join('')+'</div>';
+}
+
+// js/views/dashboard-view.js
+function dashboard(){
+ const series=account?AnalyticsService.series(account):[], latest=series.at(-1),fmt=n=>n==null?'—':n.toLocaleString(),n=latest?.followers,m=latest?.following,u=latest?.mutual;
+ const stats=[['Total followers',n,'All Followers','users'],['Total following',m,'All Following','plus'],['Mutual followers',u,'Mutual Followers','users'],['Not following back',latest?m-u:null,'Not Following Back','minus']];
+ const more=[['New following',series.length>1?FollowerService.rows(account,'new-following').length:null,'New Following'],['Accounts I stopped following',series.length>1?FollowerService.rows(account,'stopped-following').length:null,'Accounts I Stopped Following'],["Followers I don’t follow back",latest?n-u:null,"Followers I Don’t Follow Back"],['Lost followers',latest?.lost,'Lost Followers'],['New followers',latest?.gained,'New Followers'],['Follower-to-following ratio',latest?.ratio?.toFixed(2),'Analytics'],['Net follower growth',latest?.net,'Analytics'],['Last import',account?.snapshots?.map(s=>s.imported).sort().at(-1)?.slice(0,10),'Snapshot History']];
+ main.innerHTML=dashboardMarkup({stats,more,latest,n,u,fmt,series});
+ main.querySelectorAll('[data-go]').forEach(button=>button.onclick=()=>navigate(button.dataset.go));
+}
+
+// js/repositories/account-repository.js
+
+const AccountRepository = {
+  create(username,name) {
+    username = Instagram.username(username);
+    return {username,name:String(name || username).trim(),marks:Object.create(null),snapshots:[]};
+  }
+};
+
+// js/utils/validation-utils.js
+function isRecord(value) {
+  return !!value && typeof value === 'object' && !Array.isArray(value);
+}
+
+function isTimestamp(value) {
+  return Number.isSafeInteger(value) && value >= 0 && value <= 8640000000000;
+}
+
+// js/services/export-service.js
+
+const ExportService = (() => {
+  function download(contents,type,filename) {
+    const url = URL.createObjectURL(new Blob([contents],{type}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url),1000);
+  }
+  function csv(rows,filename = 'accounts.csv') {
+    const columns = ['username','url','timestamp','lastSeen','lostDate','stillFollowing','returned','reviewed','favorite','ignored'];
+    function field(value) {
+      let str = String(value ?? '');
+      if (/^\s*[=+@-]/.test(str) || /^[\t\r\n]/.test(str)) str = "'" + str;
+      return '"' + str.replaceAll('"','""') + '"';
+    }
+    const lines = rows.map(row => columns.map(c => field(c === 'url' ? Instagram.url(row.username) : row[c])).join(','));
+    download('\uFEFF' + [columns.join(','),...lines].join('\r\n'),'text/csv;charset=utf-8',filename.endsWith('.csv') ? filename : filename + '.csv');
+  }
+  function backup(data,preferences = {}) {
+    download(JSON.stringify({version:1,data,preferences}),'application/json','instagram-follower-manager-backup.json');
+  }
+  function restore(input) {
+    const check = value => { if (!value) throw Error('Invalid backup structure or inconsistent account data.'); };
+    check(isRecord(input) && input.version === 1 && Array.isArray(input.data?.accounts) && isRecord(input.preferences));
+    check(Object.keys(input.preferences).every(key => ['active','theme'].includes(key)));
+    check(input.preferences.theme == null || ['light','dark'].includes(input.preferences.theme));
+    check(input.preferences.active == null || input.preferences.active === '' || isUsername(input.preferences.active));
+    const accounts = [], usedAccounts = new Set(), usedIds = new Set();
+    for (const source of input.data.accounts) {
+      check(isRecord(source) && isUsername(source.username) && !usedAccounts.has(source.username) &&
+        typeof source.name === 'string' && Array.isArray(source.snapshots) && isRecord(source.marks));
+      usedAccounts.add(source.username);
+      const account = AccountRepository.create(source.username,source.name);
+      for (const [username,mark] of Object.entries(source.marks)) {
+        check(isUsername(username) && isRecord(mark));
+        const flags = {};
+        for (const key of Object.keys(mark)) {
+          check(['reviewed','favorite','ignored'].includes(key) && typeof mark[key] === 'boolean');
+          flags[key] = mark[key];
+        }
+        account.marks[username] = flags;
+      }
+      const dates = new Set();
+      for (const s of source.snapshots) {
+        check(isRecord(s) && typeof s.id === 'string' && /^[a-zA-Z0-9_-]{1,100}$/.test(s.id) && !usedIds.has(s.id) &&
+          Instagram.date(s.date) && !dates.has(s.date) && typeof s.imported === 'string' && Number.isFinite(Date.parse(s.imported)) &&
+          (s.account === undefined || s.account === account.username));
+        usedIds.add(s.id);
+        dates.add(s.date);
+        const clean = {id:s.id,date:s.date,imported:new Date(s.imported).toISOString(),account:account.username};
+        for (const key of ['followers','following']) {
+          check(Array.isArray(s[key]));
+          const unique = new Set();
+          clean[key] = s[key].map(row => {
+            check(isRecord(row) && isUsername(row.username) && !unique.has(row.username) &&
+              (row.timestamp == null || isTimestamp(row.timestamp)));
+            unique.add(row.username);
+            return {username:row.username,timestamp:row.timestamp ?? null,url:Instagram.url(row.username)};
+          });
+        }
+        clean.followerCount = clean.followers.length;
+        clean.followingCount = clean.following.length;
+        account.snapshots.push(clean);
+      }
+      account.snapshots.sort((a,b) => a.date.localeCompare(b.date));
+      accounts.push(account);
+    }
+    return {data:{accounts},preferences:input.preferences};
+  }
+  return {csv,backup,restore};
+})();
+
+// js/components/account-table.js
+function listView(label, suppliedRows) {
+  const owner = account;
+  const marks = owner?.marks || {};
+  const mark = username => Object.hasOwn(marks, username) ? marks[username] : {};
+  const historical = ['Unfollowers','Lost Followers'].includes(label);
+  const changeList = ['New Followers','New Following','Accounts I Stopped Following'].includes(label);
+  const markedView = ['Favorites','Ignored Accounts'].includes(label);
+  const source = suppliedRows || (markedView
+    ? Object.keys(marks).map(username => ({username}))
+    : owner ? FollowerService.rows(owner, label) : []);
+  const current = (owner?.snapshots || []).slice().sort((a,b) => a.date.localeCompare(b.date)).pop();
+  const following = new Set(current?.following.map(row => row.username));
+  const pageSize = 25;
+  let page = 1, filtered = [];
+  const options = items => items.map(item => '<option>'+esc(item)+'</option>').join('');
+  const chooser = (key,title,items) => '<label>'+title+'<select data-filter="'+key+'">'+options(items)+'</select></label>';
+  main.innerHTML = '<section class="accounts-view"><h1>'+esc(label)+'</h1>'+
+    (label==='Not Following Back' ? '<p>Accounts you follow that are absent from your latest follower list. Open a profile to manage following on Instagram.</p>' : '')+
+    (historical ? '<p>Accounts first detected as missing between two snapshots. Deactivation, deletion, username changes, and incomplete exports can also explain a missing follower.</p>' : '')+
+    '<div class="account-panel"><div class="account-controls"><label class="account-search">Search accounts<input type="search" data-filter="query" placeholder="Search username"></label>'+
+    chooser('sort','Sort by',['Username A–Z','Username Z–A','Follow date · newest','Follow date · oldest',...(historical || changeList?['Detection date · newest','Detection date · oldest']:[])])+
+    chooser('status','Status',['All accounts','Reviewed','Unreviewed','Favorites','Ignored accounts'])+
+    (historical ? chooser('relation','Relationship',['All relationships','Still following them','No longer following them','Followed me again'])+
+    chooser('period','Detected',['Any time','Today','Last 7 days','Last 30 days','Custom range'])+
+    '<label hidden>From<input type="date" data-filter="from"></label><label hidden>Through<input type="date" data-filter="to"></label>':'')+
+    '</div><div class="account-summary"><strong aria-live="polite"></strong><button type="button" data-export>Export CSV</button></div><div data-results></div><div class="account-pagination"></div></div></section>';
+  const panel = main.querySelector('.account-panel');
+  const field = key => panel.querySelector('[data-filter="'+key+'"]');
+  const value = key => field(key)?.value || '';
+  const url = Instagram.url.bind(Instagram);
+  const time = val => {
+    if (val == null || val === '') return NaN;
+    if (typeof val === 'number') return val < 1e12 ? val*1000 : val;
+    return Date.parse(val.length===10 ? val+'T12:00:00' : val);
+  };
+  const dateText = val => Number.isFinite(time(val)) ? new Date(time(val)).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}) : 'Unavailable';
+  const day = offset => {
+    const date = new Date();
+    date.setDate(date.getDate()-offset);
+    return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
+  };
+  function update() {
+    const period = value('period');
+    const from = period === 'Custom range' ? value('from') : (period==='Today'?day(0):period==='Last 7 days'?day(6):period==='Last 30 days'?day(29):'');
+    const to = period==='Custom range'?value('to'):from?day(0):'';
+    if(historical) for(const key of ['from','to']) field(key).parentElement.hidden = period!=='Custom range';
+    const search = value('query').trim().replace(/^@/,'').toLowerCase();
+    const status = value('status'), relation = value('relation');
+    filtered = source.filter(row => {
+      const flags = mark(row.username);
+      if (!row.username.includes(search) || (label==='Favorites' && !flags.favorite) || (label==='Ignored Accounts' && !flags.ignored)) return false;
+      if ((status==='Reviewed' && !flags.reviewed) || (status==='Unreviewed' && flags.reviewed) || (status==='Favorites' && !flags.favorite) || (status==='Ignored accounts' && !flags.ignored)) return false;
+      if ((relation==='Still following them' && !following.has(row.username)) || (relation==='No longer following them' && following.has(row.username)) || (relation==='Followed me again' && !row.returned)) return false;
+      const detected = row.lostDate?.slice(0,10);
+      return (!from || detected>=from) && (!to || detected<=to);
+    });
+    const sort = value('sort');
+    filtered.sort((a,b) => {
+      if(sort.startsWith('Username')) return a.username.localeCompare(b.username)*(sort.endsWith('Z–A')?-1:1);
+      const key = sort.startsWith('Detection')?'lostDate':'timestamp';
+      const left = time(a[key] ?? (changeList && key==='lostDate' ? current?.date : null));
+      const right = time(b[key] ?? (changeList && key==='lostDate' ? current?.date : null));
+      if(Number.isNaN(left) || Number.isNaN(right)) return Number.isNaN(left)-Number.isNaN(right);
+      return (left-right)*(sort.endsWith('newest')?-1:1) || a.username.localeCompare(b.username);
+    });
+    drawPage();
+  }
+  function drawPage() {
+    page = Math.max(1,Math.min(page,Math.ceil(filtered.length/pageSize)));
+    panel.querySelector('strong').textContent = filtered.length.toLocaleString()+' '+(historical?'detections':'accounts');
+    const first = (page-1)*pageSize;
+    panel.querySelector('[data-results]').innerHTML = filtered.slice(first,first+pageSize).map((row,i) => {
+      const u = esc(row.username), flags = mark(row.username);
+      const action = (key,title,pressed) => '<button type="button" data-act="'+key+'"'+(typeof pressed==='boolean'?' aria-pressed="'+pressed+'"':'')+'>'+title+'</button>';
+      return '<article class="account-row" data-index="'+(first+i)+'"><div class="account-identity"><span class="account-avatar" aria-hidden="true">'+u.slice(0,1).toUpperCase()+'</span><div><a href="'+url(row.username)+'" target="_blank" rel="noopener noreferrer">@'+u+'</a><small>Follow date · '+dateText(row.timestamp)+'</small></div></div>'+
+      (changeList?'<small>Detected · '+dateText(current?.date)+'</small>':'')+
+      (historical?'<div class="account-detection"><span>Last seen · '+dateText(row.lastSeen)+'</span><span>Detected missing · '+dateText(row.lostDate)+'</span><span>'+(following.has(row.username)?'Still following':'No longer following')+' · '+(row.returned?'Followed again':'No return detected')+'</span></div>':'')+
+      '<div class="account-actions"><a class="profile-action" href="'+url(row.username)+'" target="_blank" rel="noopener noreferrer">Open profile ↗</a><details><summary aria-label="Actions for '+u+'">Actions</summary><div>'+
+      action('reviewed',flags.reviewed?'Mark unreviewed':'Mark reviewed',!!flags.reviewed)+action('favorite',flags.favorite?'Remove favorite':'Add to favorites',!!flags.favorite)+action('ignored',flags.ignored?'Unignore account':'Ignore account',!!flags.ignored)+action('copy','Copy username')+action('link','Copy profile URL')+'</div></details></div>'+
+      '<small class="account-flags">'+[flags.reviewed?'Reviewed':'Unreviewed',flags.favorite?'Favorite':'',flags.ignored?'Ignored':''].filter(Boolean).join(' · ')+'</small></article>';
+    }).join('') || '<div class="list-empty"><h3>'+(!current && !markedView?'No snapshot yet':'No matching accounts')+'</h3><p>'+(!current && !markedView?'Import followers and following to populate this list.':historical && (owner?.snapshots.length || 0)<2?'A second snapshot makes change detection possible.':'Accounts matching your selection will appear here.')+'</p>'+(!current && !markedView?'<button data-import>Import data</button>':'')+'</div>';
+    const pages = Math.max(1,Math.ceil(filtered.length/pageSize));
+    panel.querySelector('.account-pagination').innerHTML = '<button data-prev '+(page===1?'disabled':'')+'>Previous</button><span>Page '+page+' of '+pages+'</span><button data-next '+(page===pages?'disabled':'')+'>Next</button>';
+  }
+  let searchTimer;
+  panel.oninput = event => {
+    if (!event.target.matches('[data-filter]')) return;
+    page=1;
+    clearTimeout(searchTimer);
+    if(event.target===field('query')) searchTimer=setTimeout(()=>{if(panel.isConnected) update()},150);
+    else update();
+  };
+  panel.onclick = async event => {
+    const button = event.target.closest('button');
+    if(!button) return;
+    if(button.hasAttribute('data-import')) return navigate('Import Data');
+    if(button.hasAttribute('data-prev')) {page--;return drawPage();}
+    if(button.hasAttribute('data-next')) {page++;return drawPage();}
+    if(button.hasAttribute('data-export')) {
+      ExportService.csv(filtered.map(row => ({...row,...mark(row.username)})),
+        (owner?.username || 'accounts')+'-'+label+'.csv');
+      return;
+    }
+    const key=button.dataset.act;
+    if(!key) return;
+    const username=filtered[Number(button.closest('[data-index]').dataset.index)].username;
+    try {
+      if(key==='copy' || key==='link') {
+        const content=key==='copy'?username:url(username);
+        if(navigator.clipboard?.writeText) await navigator.clipboard.writeText(content);
+        else {const input=document.createElement('textarea');input.value=content;panel.append(input);input.select();const ok=document.execCommand('copy');input.remove();if(!ok) throw Error('Clipboard is unavailable.');}
+        return toast('Copied to clipboard');
+      }
+      const old=Object.hasOwn(marks,username)?marks[username]:null;
+      Object.defineProperty(marks,username,{value:{...old,[key]:!old?.[key]},enumerable:true,writable:true,configurable:true});
+      owner.marks=marks;
+      panel.inert=true;
+      try {await persist();} catch(error) {if(old) marks[username]=old;else delete marks[username];throw error;} finally {panel.inert=false;}
+      update();toast('Account updated');
+    } catch(error) {toast(error.message);}
+  };
+  update();
+}
+
+// js/views/followers-view.js
+const followersRoutes = new Map([
+  'Not Following Back','New Followers','Mutual Followers',"Followers I Don’t Follow Back",'All Followers','All Following','New Following','Accounts I Stopped Following','Favorites','Ignored Accounts'
+].map(label => [label, () => listView(label)]));
+
+// js/views/unfollowers-view.js
+const unfollowersRoutes = new Map([
+  'Lost Followers','Unfollowers'
+].map(label => [label, () => listView(label)]));
+
+// js/repositories/snapshot-repository.js
+
+const SnapshotRepository = {
+  add(account,date,parsed) {
+    if (!Instagram.date(date)) throw Error('Choose a valid snapshot date.');
+    if (account.snapshots.some(s => s.date === date)) throw Error('A snapshot already exists for this date.');
+    const snapshot = {
+      id:crypto.randomUUID(), account:account.username,date,imported:new Date().toISOString(),
+      followers:parsed.followers, following:parsed.following,
+      followerCount:parsed.followers.length,followingCount:parsed.following.length
+    };
+    account.snapshots.push(snapshot);
+    account.snapshots.sort((a,b) => a.date.localeCompare(b.date));
+    return snapshot;
+  }
+};
+
+// js/services/import-service.js
+
+const ImportService = (() => {
+  function list(root,kind) {
+    const wrapper = 'relationships_' + kind;
+    if (Array.isArray(root)) return root;
+    if (root && typeof root === 'object') {
+      if (Object.hasOwn(root,wrapper)) return list(root[wrapper],kind);
+      const keys = Object.keys(root);
+      if (keys.length === 1 && !keys[0].startsWith('relationships_') && !Array.isArray(root[keys[0]])) return list(root[keys[0]], kind);
+    }
+    throw Error('Unrecognized ' + kind + ' list structure.');
+  }
+  function collect(root,kind,accounts) {
+    for (const record of list(root,kind)) {
+      if (!record || typeof record !== 'object') throw Error('Invalid relationship record.');
+      const items = record.string_list_data;
+      if (items !== undefined && !Array.isArray(items)) throw Error('Invalid string_list_data.');
+      for (const item of items?.length ? items : [record]) {
+        const username = Instagram.username(item.value || record.title || usernameFromUrl(item.href));
+        const raw = item.timestamp;
+        const timestamp = raw == null ? null : Number(raw);
+        if (timestamp !== null && !isTimestamp(timestamp)) throw Error('Invalid relationship timestamp.');
+        if (!accounts.has(username) || timestamp > (accounts.get(username).timestamp ?? -1))
+          accounts.set(username,{username,timestamp,url:Instagram.url(username)});
+      }
+    }
+  }
+  function htmlRecords(source,kind) {
+    const template = document.createElement('template');
+    template.innerHTML = source;
+    const records = [];
+    for (const link of template.content.querySelectorAll('a[href]')) {
+      const username = usernameFromUrl(link.getAttribute('href'));
+      if (username) records.push({value:username});
+    }
+    if (!records.length) {
+      const title = template.content.querySelector('title')?.textContent.trim().toLowerCase();
+      if (title !== kind || template.content.querySelector('a[href]')) {
+        throw Error('Unrecognized ' + kind + ' HTML export.');
+      }
+    }
+    return records;
+  }
+  return { async parse(files) {
+    const parts = new Set(), followers = new Map(), following = new Map();
+    let hasFollowing = false;
+    for (const file of files) {
+      const name = file.name.toLowerCase();
+      const match = /^followers(?:_([1-9]\d*))?\.(json|html)$/.exec(name);
+      const kind = match ? 'followers' : 'following';
+      if (!match && !/^following\.(json|html)$/.test(name)) throw Error('Unexpected file: ' + file.name);
+      const part = Number(match?.[1] || 1);
+      if (match ? parts.has(part) : hasFollowing) throw Error('Duplicate file: ' + file.name);
+      if (match) parts.add(part); else hasFollowing = true;
+      try {
+        const source = await file.text();
+        const records = name.endsWith('.html') ? htmlRecords(source,kind) : JSON.parse(source);
+        collect(records,kind,match ? followers : following);
+      }
+      catch (error) { throw Error(file.name + ': ' + error.message); }
+    }
+    if (!hasFollowing || !parts.size) throw Error('Select the following file and every followers file from the same JSON or HTML export.');
+    for (let i = 1; i <= parts.size; i++) if (!parts.has(i)) throw Error('Missing followers part ' + i + '.');
+    return {followers:[...followers.values()],following:[...following.values()]};
+  }};
+})();
+
+// js/components/modal.js
+/** Native confirmation inherits the browser's focus trap and keyboard controls. */
+function confirmAction(message) {
+  return window.confirm(message);
+}
+
+// js/views/view-helpers.js
+
+const q = selector => main.querySelector(selector);
+
+function heading(title, description) {
+  return '<h1>' + esc(title) + '</h1><p class="manage-intro">' + esc(description) + '</p>';
+}
+
+function panel(title, html) {
+  return '<section class="manage-panel"><h2>' + esc(title) + '</h2>' + html + '</section>';
+}
+
+function options(items, selected) {
+  return items.map(([value, text]) =>
+    '<option value="' + esc(value) + '"' + (value === selected ? ' selected' : '') + '>' +
+    esc(text) + '</option>'
+  ).join('');
+}
+
+function handle(selector, event, action) {
+  q(selector)?.addEventListener(event, async e => {
+    e.preventDefault();
+    const element = e.currentTarget;
+    const button = element.matches('form') ? element.querySelector('[type=submit]') : element;
+    if (button.disabled) return;
+    button.disabled = true;
+    try {
+      await action(e);
+    } catch (error) {
+      toast(error.message);
+      const status = q('.manage-error');
+      if (element.isConnected && status) status.textContent = error.message;
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+
+let saving = false;
+
+async function commit(accounts, username, message, destination) {
+  if (saving) throw Error('Please wait for the current save to finish.');
+  const owner = account;
+  const page = main.firstElementChild;
+  saving = true;
+  try {
+    await persist({...data, accounts});
+    const stillHere = page === main.firstElementChild && owner === account;
+    const activeUser = stillHere ? username : account?.username;
+    data.accounts = accounts;
+    setAccount(accounts.find(item => item.username === activeUser) || accounts[0] || null);
+    if (destination && stillHere) navigate(destination);
+    else render();
+    toast(message);
+  } finally {
+    saving = false;
+  }
+}
+
+// js/views/import-view.js
+
+function importView() {
+  const currentUser = account?.username || '';
+  const localDate = new Date();
+  localDate.setMinutes(localDate.getMinutes() - localDate.getTimezoneOffset());
+  const today = localDate.toISOString().slice(0,10);
+  main.innerHTML=heading('Import Data', 'Create a snapshot from your Instagram export.')+panel('Import a snapshot',`
+    <form id="importForm"><div class="manage-fields"><label>Instagram username<input id="importUser" maxlength="30" required value="${esc(currentUser)}" placeholder="your.username"></label>
+    <label>Snapshot date<input id="importDate" type="date" required max="${today}" value="${today}"></label></div>
+    <label class="upload-area" id="dropzone"><strong>Drop your JSON or HTML files here</strong><span>Choose the following file and every followers file from the same export.</span><input id="importFiles" multiple type="file" accept=".json,.html,application/json,text/html"></label>
+    <p id="fileStatus" aria-live="polite"></p><button type="button" id="clearFiles" hidden>Clear selected files</button><label class="manage-check"><input type="checkbox" required> I included all follower files and the following file from one All Time export.</label>
+    <p>Missing files can make accounts appear to have unfollowed you.</p><p class="manage-error" role="alert"></p>
+    <button type="submit" class="primary">Create snapshot</button></form>`)+panel('Download your Instagram data',`<ol><li>Open Instagram settings and go to Meta Accounts Center.</li><li>Under Your information and permissions, open Export your information and create an export.</li><li>Choose your Instagram profile and export to your device.</li><li>Customize information and select Followers and Following under Connections.</li><li>Choose JSON or HTML format and the All Time date range, then start the export.</li><li>Download and unzip the archive. Select every followers file and the following file from its followers_and_following folder.</li></ol>`);
+  let files=[];
+  const select = incoming => {
+    const merged = new Map(files.map(f=>[f.name,f]));
+    for(const f of incoming) merged.set(f.name,f);
+    files=[...merged.values()];
+    q('#fileStatus').textContent=files.map(f=>f.name).join(', ');
+    q('#clearFiles').hidden = files.length === 0;
+  };
+  q('#clearFiles').onclick = () => {
+    files = [];
+    q('#importFiles').value = '';
+    select([]);
+  };
+  q('#importFiles').onchange=e=>select(e.target.files);
+  q('#dropzone').ondragover=e=>e.preventDefault();
+  q('#dropzone').ondrop=e=>{e.preventDefault();select(e.dataTransfer.files);};
+  handle('#importForm','submit', async ()=>{
+    const username=q('#importUser').value.trim().replace(/^@/,'').toLowerCase();
+    const date=q('#importDate').value;
+    if(!/^[a-z0-9._]{1,30}$/.test(username)) throw Error('Enter a valid Instagram username.');
+    q('#fileStatus').textContent='Reading export files…';
+    const form=q('#importForm'), owner=account;
+    let parsed;
+    try { parsed=await ImportService.parse(files); }
+    finally { if(form.isConnected) q('#fileStatus').textContent=files.map(f=>f.name).join(', '); }
+    if (!form.isConnected || owner !== account) return;
+    const existing=data.accounts.find(a=>a.username===username);
+    const index = rows => new Map(rows.map(row => [row.username,row.timestamp ?? null]));
+    const followerIndex = index(parsed.followers), followingIndex = index(parsed.following);
+    const same = (rows, map) => rows.length === map.size && rows.every(row =>
+      map.has(row.username) && map.get(row.username) === (row.timestamp ?? null));
+    const match = existing?.snapshots.find(snapshot => snapshot.date !== date &&
+      same(snapshot.followers, followerIndex) && same(snapshot.following, followingIndex));
+    if (match && !confirmAction('These lists match the '+match.date+' snapshot. Save this as a separate observation for '+date+'?')) return;
+    const target = existing ? {...existing, snapshots: [...existing.snapshots]} : AccountRepository.create(username,username);
+    SnapshotRepository.add(target,date,parsed);
+    const accounts = existing ? data.accounts.map(a=>a===existing ? target : a) : [...data.accounts,target];
+    await commit(accounts, username, 'Snapshot saved', 'Snapshot History');
+  });
+}
+
+// js/views/settings-view.js
+
+function settingsView() {
+  const currentUser = account?.username || '';
+  const snapshots = account?.snapshots || [];
+  main.innerHTML=heading('Settings', 'Manage your accounts, preferences, and local data.')+panel('Instagram accounts',`
+    ${data.accounts.length?'<label>Active account<select id="accountSelect"></select></label>':''}
+    <form id="addAccount"><div class="manage-fields"><label>Username<input required id="newUser" maxlength="30" placeholder="your.username"></label><label>Display name<input required id="newName" maxlength="100" placeholder="Account name"></label></div><button type="submit">Add account</button></form>`)+panel('Preferences',`<label>Appearance<select id="themeSelect">${options([['light','Light'],['dark','Dark']],document.documentElement.dataset.theme||'light')}</select></label>`)+panel('Account lists','<div class="manage-actions"><button id="favorites">Favorites</button><button id="ignored">Ignored accounts</button><button id="csv">Export followers CSV</button><button id="csvFollowing">Export following CSV</button></div>')+panel('Backup and restore','<div class="manage-actions"><button id="backup">Download JSON backup</button><label>Restore JSON backup<input type="file" id="restore" accept=".json"></label></div>')+panel('Local data','<div class="manage-actions">'+(account?'<button id="reset">Reset selected account</button><button id="delete">Delete selected account</button>':'')+'<button id="clear">Clear all application data</button></div><p class="manage-error" role="alert"></p>');
+  const selector=q('#accountSelect');
+  if(selector) for(const item of data.accounts){
+    selector.add(new Option(item.name+' (@'+item.username+')',item.username,false,item===account));
+  }
+  handle('#addAccount','submit',()=> {
+    const username=q('#newUser').value.trim().replace(/^@/,'').toLowerCase(), name=q('#newName').value.trim();
+    if(!/^[a-z0-9._]{1,30}$/.test(username)||!name) throw Error('Enter a valid username and display name.');
+    if(data.accounts.some(a=>a.username===username)) throw Error('This account already exists.');
+    return commit([...data.accounts,AccountRepository.create(username,name)],username,'Account added');
+  });
+  handle('#accountSelect','change',e=>{setAccount(data.accounts.find(a=>a.username===e.target.value));render();});
+  handle('#themeSelect','change',e=>{document.documentElement.dataset.theme=e.target.value;localStorage.setItem('ifm.theme',e.target.value);});
+  handle('#favorites','click',()=>navigate('Favorites'));
+  handle('#ignored','click',()=>navigate('Ignored Accounts'));
+  for(const [id,key] of [['#csv','followers'],['#csvFollowing','following']]){
+    handle(id,'click',()=>{if(!snapshots.length)throw Error('Import a snapshot first.');ExportService.csv(snapshots.at(-1)[key],currentUser+"-"+key+".csv");});
+  }
+  handle('#backup','click',()=>ExportService.backup(data,{theme:document.documentElement.dataset.theme||"light",active:currentUser}));
+  handle('#restore','change',async e=>{
+    if(!e.target.files[0])return;
+    const input=e.currentTarget, owner=account;
+    const restored=ExportService.restore(JSON.parse(await input.files[0].text()));
+    if(!input.isConnected || owner!==account)return;
+    if(!confirmAction('Replace all local accounts and snapshots with this backup?'))return;
+    await commit(restored.data.accounts,restored.preferences.active,'Backup restored');
+    if(['light','dark'].includes(restored.preferences?.theme)){document.documentElement.dataset.theme=restored.preferences.theme;localStorage.setItem('ifm.theme',restored.preferences.theme);render();}
+  });
+  handle('#reset','click',()=>confirmAction('Remove all snapshots and account marks for @'+currentUser+'?')&&commit(data.accounts.map(a=>a===account ? {...a,snapshots:[],marks:Object.create(null)} : a),currentUser,'Account reset'));
+  handle('#delete','click',()=>confirmAction('Delete @'+currentUser+' and all its local data?')&&commit(data.accounts.filter(a=>a!==account),null,'Account deleted'));
+  handle('#clear','click',async()=>{
+    if(!confirmAction('Permanently erase all local accounts, snapshots and preferences?'))return;
+    await commit([],null,'Application data cleared');
+    for(const key of Object.keys(localStorage))if(key.startsWith('ifm.'))localStorage.removeItem(key);
+    document.documentElement.dataset.theme='light';render();
+  });
+}
+
+// js/views/history-view.js
+
+function historyView() {
+  const snapshots = account?.snapshots || [];
+  const opts=snapshots.map((s,i)=>[String(i),s.date]);
+  main.innerHTML=heading('Snapshot History', 'Compare exports and inspect changes between snapshot dates.')+panel('Saved snapshots',snapshots.length?
+    '<div class="manage-scroll"><table><thead><tr><th>Snapshot date</th><th>Imported</th><th>Followers</th><th>Following</th><th></th></tr></thead><tbody>'+snapshots.map((s,i)=>'<tr><td>'+esc(s.date)+'</td><td>'+esc(new Date(s.imported).toLocaleDateString())+'</td><td>'+s.followers.length+'</td><td>'+s.following.length+'</td><td><button data-remove="'+i+'">Delete</button></td></tr>').reverse().join('')+'</tbody></table></div><button id="growthLink">View follower growth</button>':'<p>No snapshots yet. Your first import establishes a baseline.</p><button id="firstImport">Import data</button>')+panel('Compare snapshots',snapshots.length<2?'<p>Add two snapshots to compare gained and lost followers.</p>':
+    '<div class="manage-fields"><label>From<select id="older">'+options(opts,String(snapshots.length-2))+'</select></label><label>To<select id="newer">'+options(opts,String(snapshots.length-1))+'</select></label></div><div id="comparison"></div>')+'<p class="manage-error" role="alert"></p>';
+  handle('#firstImport','click',()=>navigate('Import Data'));
+  handle('#growthLink','click',()=>navigate('Analytics'));
+  for(const button of main.querySelectorAll('[data-remove]')){
+    handle('[data-remove="'+button.dataset.remove+'"]','click',()=>{
+      const snap=snapshots[Number(button.dataset.remove)];
+      if(confirmAction('Delete the '+snap.date+' snapshot and recalculate history?')){
+        const updated = {...account,snapshots:account.snapshots.filter(s=>s.id!==snap.id)};
+        return commit(data.accounts.map(a=>a===account?updated:a), account.username, 'Snapshot deleted');
+      }
+    });
+  }
+  if(snapshots.length>=2){
+    const compare=()=>{
+      const a=snapshots[q('#older').value],b=snapshots[q('#newer').value];
+      const result=q('#comparison');
+      if(a.date>=b.date){result.textContent='Choose an end date after the start date.';return;}
+      const groups=[['Gained followers',FollowerService.difference(b.followers,a.followers)],['Lost followers',FollowerService.difference(a.followers,b.followers)]];
+      result.innerHTML='<div class="manage-actions">'+groups.map(([title,rows],i)=>'<button data-compare="'+i+'">'+title+' · '+rows.length+'</button>').join('')+'</div>';
+      for (const button of result.querySelectorAll('button')) {
+        button.onclick = () => {
+          listView(...groups[button.dataset.compare]);
+          const back = document.createElement('button');
+          back.textContent = '← Snapshot history';
+          back.onclick = historyView;
+          main.prepend(back);
+        };
+      }
+    };
+    q('#older').onchange=compare;q('#newer').onchange=compare;compare();
+  }
+}
+
+// js/views/analytics-view.js
+
+function analyticsView() {
+  const series=account?AnalyticsService.series(account):[];
+  main.innerHTML=heading('Analytics', 'Explore your audience across saved snapshots.')+panel('Date range','<div class="manage-fields"><label>From<input type="date" id="chartFrom" value="'+esc(series[0]?.date||'')+'"></label><label>To<input type="date" id="chartTo" value="'+esc(series.at(-1)?.date||'')+'"></label></div>')+'<div class="manage-charts" id="charts"></div>';
+  const chartSpecs=[['Follower growth',['followers']],['Following growth',['following']],['New and lost followers',['gained','lost']],['Net follower growth',['net']],['Mutual and non-mutual followers',['mutual','nonMutual']],['Follower-to-following ratio',['ratio']]];
+  const draw=()=>{
+    const from=q('#chartFrom').value,to=q('#chartTo').value;
+    const points=series.filter(s=>(!from||s.date>=from)&&(!to||s.date<=to));
+    q('#charts').innerHTML=chartSpecs.map(([title,keys])=>{
+      const vals=points.flatMap(p=>keys.map(k=>p[k])).filter(Number.isFinite);
+      if(!vals.length)return panel(title,'<p>'+(!series.length?'Import a snapshot to start tracking.':points.length?'A comparison or ratio is unavailable for this range.':'No snapshots in this date range.')+'</p>');
+      const lo=Math.min(0,...vals),hi=Math.max(1,...vals),width=360,height=130;
+      const earliest=Date.parse(points[0].date),latest=Date.parse(points.at(-1).date);
+      const x=p=>earliest===latest?width/2:40+(Date.parse(p.date)-earliest)/(latest-earliest)*(width-50);
+      const y=v=>10+(hi-v)/(hi-lo)*(height-36);
+      const colors=['#eb7658','#7358be'];
+      const paths=keys.map((k,i)=>{
+        const valid=points.filter(p=>Number.isFinite(p[k]));
+        return '<polyline fill="none" stroke="'+colors[i]+'" stroke-width="2.5" points="'+valid.map(p=>x(p)+','+y(p[k])).join(' ')+'"/>'+valid.map(p=>'<circle cx="'+x(p)+'" cy="'+y(p[k])+'" r="3" fill="'+colors[i]+'"><title>'+esc(p.date)+' · '+k+' '+Number(p[k].toFixed(2))+'</title></circle>').join('');
+      }).join('');
+      const names={nonMutual:'non-mutual'};
+      return panel(title,'<svg viewBox="0 0 360 130" role="img" aria-label="'+title+'"><path d="M40 10 V104 H350" fill="none" stroke="currentColor" opacity=".3"/><g fill="currentColor" font-size="9"><text x="0" y="15">'+Number(hi.toFixed(2))+'</text><text x="0" y="104">'+Number(lo.toFixed(2))+'</text><text x="40" y="124">'+esc(points[0].date)+'</text><text x="350" y="124" text-anchor="end">'+esc(points.at(-1).date)+'</text></g>'+paths+'</svg><p>'+keys.map((k,i)=>'<span style="color:'+colors[i]+'">●</span> '+(names[k]||k)+' '+(Number.isFinite(points.at(-1)[k])?Number(points.at(-1)[k].toFixed(2)):'—')).join(' &nbsp; ')+'</p>');
+    }).join('');
+  };
+  q('#chartFrom').onchange=draw;q('#chartTo').onchange=draw;draw();
+}
+
+// js/router.js
+
+const routes=new Map([
+  ['Dashboard',dashboard],['Analytics',analyticsView],['Settings',settingsView],
+  ['Snapshot History',historyView],['Import Data',importView],
+  ...followersRoutes,...unfollowersRoutes
+]);
+function currentRoute(){
+  try { return decodeURIComponent(location.hash.slice(1)) || 'Dashboard' }
+  catch { return 'Dashboard' }
+}
+function navigate(label){
+  if(currentRoute()===label) render();
+  else location.hash=encodeURIComponent(label);
+}
+function render(){
+  const route=currentRoute();
+  const label=routes.has(route)?route:'Dashboard';
+  sidebar(label);
+  document.querySelector('#crumb').textContent=label;
+  routes.get(label)();
+}
+
+// js/app.js
+
+try {
+  document.documentElement.dataset.theme=localStorage.getItem('ifm.theme') || 'light';
+  await loadWorkspace();
+  document.querySelector('#menu').onclick=()=>document.body.classList.toggle('nav-open');
+  window.addEventListener('hashchange',()=>{
+    document.body.classList.remove('nav-open');
+    render();
+  });
+  render();
+} catch(error) {
+  main.textContent='Unable to open local workspace. '+error.message;
+}
+
+</script>
+</body></html>

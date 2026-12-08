@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Persistence check</title></head>
+<body><script type="module">
+import { createStore } from '../../js/core/database.js';
+window.readStoredAccounts = async () => {
+  const name = new URL(location.href).searchParams.get('db');
+  if (!/^ifm-acceptance-[a-f0-9-]+$/.test(name)) throw Error('Invalid temporary database name');
+  const store = createStore(name);
+  try { return await store.load(); } finally { await store.close(); }
+};
+</script></body></html>
