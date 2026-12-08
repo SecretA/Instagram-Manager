@@ -42,7 +42,7 @@ export const ExportService = (() => {
         check(isUsername(username) && isRecord(mark));
         const flags = {};
         for (const key of Object.keys(mark)) {
-          check(['reviewed','favorite','ignored'].includes(key) && typeof mark[key] === 'boolean');
+          check(['reviewed','favorite','ignored','requestRemoved'].includes(key) && typeof mark[key] === 'boolean');
           flags[key] = mark[key];
         }
         account.marks[username] = flags;

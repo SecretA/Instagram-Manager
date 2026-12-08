@@ -6,6 +6,7 @@ import {ExportService} from '../services/export-service.js';
 import {FollowerService} from '../services/follower-service.js';
 export function listView(label, suppliedRows, missingFile = '') {
   const owner = account;
+  const pendingRequests = label === 'Pending Follow Requests';
   const marks = owner?.marks || {};
   const mark = username => Object.hasOwn(marks, username) ? marks[username] : {};
   const historical = ['Unfollowers','Lost Followers'].includes(label);
@@ -90,9 +91,11 @@ export function listView(label, suppliedRows, missingFile = '') {
       return '<article class="account-row" data-index="'+(first+i)+'"><div class="account-identity">'+avatar+'<div><a href="'+url(row.username)+'" target="_blank" rel="noopener noreferrer">@'+u+'</a><small>'+dateLabel+' · '+dateText(row.timestamp)+'</small></div></div>'+
       (changeList?'<small>Detected · '+dateText(current?.date)+'</small>':'')+
       (historical?'<div class="account-detection"><span>Last seen · '+dateText(row.lastSeen)+'</span><span>Detected missing · '+dateText(row.lostDate)+'</span><span>'+(following.has(row.username)?'Still following':'No longer following')+' · '+(row.returned?'Followed again':'No return detected')+'</span></div>':'')+
-      '<div class="account-actions"><a class="profile-action" href="'+url(row.username)+'" target="_blank" rel="noopener noreferrer">Open profile ↗</a><details><summary aria-label="Actions for '+u+'">Actions</summary><div>'+
+      '<div class="account-actions"><a class="profile-action" href="'+url(row.username)+'" target="_blank" rel="noopener noreferrer">Open profile ↗</a>'+
+      (pendingRequests ? '<button type="button" data-act="requestRemoved" aria-label="Mark request removed for @'+u+'"'+(flags.requestRemoved?' disabled':'')+'>Mark request removed</button>' : '')+
+      '<details><summary aria-label="Actions for '+u+'">Actions</summary><div>'+
       action('reviewed',flags.reviewed?'Mark unreviewed':'Mark reviewed',!!flags.reviewed)+action('favorite',flags.favorite?'Remove favorite':'Add to favorites',!!flags.favorite)+action('ignored',flags.ignored?'Unignore account':'Ignore account',!!flags.ignored)+action('copy','Copy username')+action('link','Copy profile URL')+'</div></details></div>'+
-      '<small class="account-flags">'+[flags.reviewed?'Reviewed':'Unreviewed',flags.favorite?'Favorite':'',flags.ignored?'Ignored':''].filter(Boolean).join(' · ')+'</small></article>';
+      '<small class="account-flags">'+[flags.reviewed?'Reviewed':'Unreviewed',flags.favorite?'Favorite':'',flags.ignored?'Ignored':'',pendingRequests && flags.requestRemoved?'Request removed':''].filter(Boolean).join(' · ')+'</small></article>';
     }).join('') || '<div class="list-empty"><h3>'+(!current && !markedView?'No snapshot yet':missingFile?'File missing from latest snapshot':'No matching accounts')+'</h3><p>'+(!current && !markedView?'Import followers and following to populate this list.':historical && (owner?.snapshots.length || 0)<2?'A second snapshot makes change detection possible.':esc(missingFile || 'Accounts matching your selection will appear here.'))+'</p>'+(!current && !markedView?'<button data-import>Import data</button>':'')+'</div>';
     const pages = Math.max(1,Math.ceil(filtered.length/pageSize));
     panel.querySelector('.account-pagination').innerHTML = '<button data-prev '+(page===1?'disabled':'')+'>Previous</button><span>Page '+page+' of '+pages+'</span><button data-next '+(page===pages?'disabled':'')+'>Next</button>';
@@ -131,7 +134,10 @@ export function listView(label, suppliedRows, missingFile = '') {
         return toast('Copied to clipboard');
       }
       const old=Object.hasOwn(marks,username)?marks[username]:null;
-      Object.defineProperty(marks,username,{value:{...old,[key]:!old?.[key]},enumerable:true,writable:true,configurable:true});
+      const updated = key === 'requestRemoved'
+        ? {...old, reviewed:true, requestRemoved:true}
+        : {...old, [key]:!old?.[key]};
+      Object.defineProperty(marks,username,{value:updated,enumerable:true,writable:true,configurable:true});
       owner.marks=marks;
       panel.inert=true;
       try {await persist();} catch(error) {if(old) marks[username]=old;else delete marks[username];throw error;} finally {panel.inert=false;}
